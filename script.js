@@ -195,3 +195,95 @@ Promise.all([
   console.log("Posts:", posts);
   console.log("Comments:", comments);
 });
+
+//8.
+
+function areAnagrams(str1, str2) {
+  const formatStr = (str) =>
+    str
+      .toLowerCase()
+      .replace(/[^a-z0-9]/g, "")
+      .split("")
+      .sort()
+      .join("");
+
+  return formatStr(str1) === formatStr(str2);
+}
+
+console.log(areAnagrams("araa", "raaa"));
+console.log(areAnagrams("hello", "world"));
+
+//10.
+
+function findIndicesForTargetSum(arr, target) {
+  const indices = [];
+  const numToIndex = {};
+  for (let i = 0; i < arr.length; i++) {
+    const complement = target - arr[i];
+    if (numToIndex.hasOwnProperty(complement)) {
+      indices.push(numToIndex[complement], i);
+      return indices;
+    }
+    numToIndex[arr[i]] = i;
+  }
+  return -1;
+}
+
+// 16.
+const userContainer = document.querySelector("#userContainer");
+fetch("https://jsonplaceholder.typicode.com/user-")
+  .then((res) => {
+    if (!res.ok) {
+      throw new Error("Network response was not ok");
+    }
+    return res.json();
+  })
+
+  .then((users) => {
+    users.forEach((user) => {
+      const div = document.createElement("div");
+      div.innerHTML = `
+
+          <h4>${user.name}</h4>
+          <p>${user.email}</p>
+          <hr>
+        `;
+      userContainer.appendChild(div);
+    });
+  })
+  .catch((error) => {
+    userContainer.textContent = `Error: ${error.message}`;
+  });
+
+//17.
+
+const searchInput = document.querySelector("#searchInput");
+const searchBtn = document.querySelector("#searchBtn");
+const searchResults = document.querySelector("#searchResults");
+searchBtn.addEventListener("click", () => {
+  const userId = searchInput.value;
+  fetch(`https://jsonplaceholder.typicode.com/posts?userId=${userId}`)
+    .then((res) => res.json())
+    .then((posts) => {
+      searchResults.innerHTML = "";
+      posts.forEach((post) => {
+        const div = document.createElement("div");
+        div.innerHTML = ` 
+          <h3>${post.title}</h3>
+          <p>${post.body}</p>
+          <hr>
+        `;
+        searchResults.appendChild(div);
+      });
+    });
+});
+
+//18.
+
+fetch("https://jsonplaceholder.typicode.com/todos")
+  .then((res) => res.json())
+  .then((todos) => {
+    const completed = todos.filter((todo) => todo.completed).length;
+    const pending = todos.length - completed;
+    console.log(`Completed: ${completed}, Pending: ${pending}`);
+  });
